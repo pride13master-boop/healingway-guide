@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#fef8ec">
+  <meta name="description" content="어롱사이드 카페 이용안내 리플렛. 좌우로 넘겨 로봇 서빙·테이블 이용과 물품 위치를 확인하세요.">
+  <title>카페 이용안내 · 어롱사이드</title>
+  <style>
+    :root { color-scheme: only light; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; color: #402300; background: #f2ede4; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; min-height: 100svh; margin: 0; padding: max(.45rem, env(safe-area-inset-top)) env(safe-area-inset-right) max(.45rem, env(safe-area-inset-bottom)) env(safe-area-inset-left); display: grid; place-items: center; }
+    .reader {
+      width: min(100%, 44rem, calc((100vh - 5.2rem) * .70945));
+      width: min(100%, 44rem, calc((100svh - 4.2rem - max(.45rem, env(safe-area-inset-top)) - max(.45rem, env(safe-area-inset-bottom))) * .70945));
+      background: #fef8ec; box-shadow: 0 3px 24px #40230016;
+    }
+    .pages { display: flex; width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .pages::-webkit-scrollbar { display: none; }
+    .page { position: relative; flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+    .page img { display: block; width: 100%; height: auto; aspect-ratio: 297.638 / 419.528; }
+    .controls { display: grid; grid-template-columns: 3rem 1fr 3rem; align-items: center; gap: .5rem; padding: .42rem .75rem; border-top: 1px solid #d6c5b5; background: #fffaf1; }
+    .turn { display: grid; place-items: center; width: 2.8rem; height: 2.8rem; border: 1px solid #c6b6a4; border-radius: 50%; background: #fffaf1; color: #402300; text-decoration: none; touch-action: manipulation; }
+    .turn:last-child { justify-self: end; }
+    .turn[aria-disabled="true"] { color: #b6aa9c; border-color: #e0d7ca; }
+    .turn:focus-visible, .pages:focus-visible { outline: 3px solid #236850; outline-offset: -3px; }
+    .arrow { width: 1.12rem; height: 2px; background: currentColor; position: relative; }
+    .arrow::after { content: ""; width: .51rem; height: .51rem; position: absolute; top: 50%; right: 0; border-top: 2px solid; border-right: 2px solid; transform: translateY(-50%) rotate(45deg); }
+    .previous .arrow { transform: rotate(180deg); }
+    .counter { text-align: center; font-variant-numeric: tabular-nums; font-size: 1rem; letter-spacing: .08em; }
+    .counter span { color: #776651; }
+    .sr { position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main class="reader" aria-label="어롱사이드 카페 이용안내">
+    <h1 class="sr">어롱사이드 카페 이용안내</h1>
+    <div id="pages" class="pages" role="region" aria-roledescription="캐러셀" aria-label="이용안내 리플렛" tabindex="0">
+      <figure class="page" id="serving">
+        <img src="robot-table-srgb.png" width="922" height="1300" alt="리플렛 앞면. 로봇 서빙 및 테이블 이용 Q&amp;A" fetchpriority="high" draggable="false">
+        <figcaption class="sr">로봇 서빙은 어떻게 이용하나요? 테이블 위 주황색 카드에 진동벨 올려놓기. 테이블 위치를 인식해 로봇이 서빙합니다. 진동벨이 3초 이상 울리면? 진동벨 지참 후 픽업대로 이동. 고정된 테이블을 옮겨도 되나요? 가능 | 바로 옆 테이블. 2인석·4인석 연결 가능. 금지 | 다른 구역 이동. 로봇은 지정된 테이블 위치로 서빙·퇴식합니다. 다른 구역으로 옮기면 기존 위치에서 대기하다 카운터로 돌아올 수 있습니다. 이때 진동벨이 울리면 직접 픽업해야 하며, 서빙·퇴식이 지연되어 음료가 식을 수 있습니다. 100년을 함께하는, 어롱사이드. Together for 100 Years. Alongside.</figcaption>
+      </figure>
+      <figure class="page" id="supplies">
+        <img src="supplies-srgb.png" width="922" height="1300" alt="리플렛 뒷면. 필요한 물품은 어디에 있나요?" draggable="false">
+        <figcaption class="sr">따뜻한 물 · 티슈 · 물티슈 · 전자레인지는? 중앙 출입구 서비스 데스크 양쪽. 포크 · 나이프 · 접시 · 트레이는? 베이커리 진열대 양쪽. 빵은 매일 오전 8시부터 갓 구운 빵이 종류별로 순차적으로 나옵니다. 100년을 함께하는, 어롱사이드. Together for 100 Years. Alongside.</figcaption>
+      </figure>
+    </div>
+    <nav class="controls" aria-label="리플렛 페이지 이동">
+      <a class="turn previous" href="#serving" aria-label="이전 장, 로봇 서빙과 테이블 이용" aria-controls="pages"><i class="arrow" aria-hidden="true"></i></a>
+      <output class="counter" aria-live="polite" aria-atomic="true"><strong id="number">1</strong><span> / 2</span></output>
+      <a class="turn next" href="#supplies" aria-label="다음 장, 필요한 물품 위치" aria-controls="pages"><i class="arrow" aria-hidden="true"></i></a>
+    </nav>
+  </main>
+  <script>
+    const pages = document.querySelector('.pages');
+    const sheets = [...pages.children];
+    const previous = document.querySelector('.previous');
+    const next = document.querySelector('.next');
+    const number = document.querySelector('#number');
+    let active = -1;
+    function sync() {
+      const index = Math.max(0, Math.min(sheets.length - 1, Math.round(pages.scrollLeft / pages.clientWidth)));
+      if (active === index) return;
+      active = index;
+      number.textContent = String(index + 1);
+      previous.setAttribute('aria-disabled', String(index === 0));
+      next.setAttribute('aria-disabled', String(index === sheets.length - 1));
+      sheets.forEach((sheet, i) => sheet.toggleAttribute('inert', i !== index));
+    }
+    function turn(index, animate = true) {
+      const behavior = animate && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant';
+      pages.scrollTo({ left: pages.clientWidth * index, behavior });
+    }
+    for (const [index, control] of [[0, previous], [1, next]]) {
+      control.addEventListener('click', event => { event.preventDefault(); turn(index); });
+    }
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        turn(event.key === 'ArrowLeft' ? 0 : 1);
+      }
+    });
+    pages.addEventListener('scroll', sync, { passive: true });
+    function openLinkedPage() { turn(location.hash === '#supplies' ? 1 : 0, false); sync(); }
+    window.addEventListener('hashchange', openLinkedPage);
+    openLinkedPage();
+  </script>
+</body>
+</html>
