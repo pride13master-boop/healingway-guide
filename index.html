@@ -12,8 +12,8 @@
     * { box-sizing: border-box; }
     body { min-height: 100vh; min-height: 100svh; margin: 0; padding: max(.45rem, env(safe-area-inset-top)) env(safe-area-inset-right) max(.45rem, env(safe-area-inset-bottom)) env(safe-area-inset-left); display: grid; place-items: center; }
     .reader {
-      width: min(100%, 44rem, calc((100vh - 5.2rem) * .70945));
-      width: min(100%, 44rem, calc((100svh - 4.2rem - max(.45rem, env(safe-area-inset-top)) - max(.45rem, env(safe-area-inset-bottom))) * .70945));
+      width: min(100%, 44rem, calc((100vh - 8.4rem) * .70945));
+      width: min(100%, 44rem, calc((100svh - 7.4rem - max(.45rem, env(safe-area-inset-top)) - max(.45rem, env(safe-area-inset-bottom))) * .70945));
       background: #fef8ec; box-shadow: 0 3px 24px #40230016;
     }
     .pages { display: flex; width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -31,6 +31,8 @@
     .counter { text-align: center; font-variant-numeric: tabular-nums; font-size: 1rem; letter-spacing: .08em; }
     .counter span { color: #776651; }
     .sr { position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .beforevisit{display:flex;flex-wrap:wrap;gap:0 .45rem;justify-content:center;align-items:center;background:#fff7e8;border-top:1px solid #eadac6;text-align:center;padding:.65rem .25rem;text-decoration:none;color:#663100;font-size:.84rem;line-height:1.5;font-weight:600}
+    .beforevisit b{color:#ad3b00}
   </style>
 </head>
 <body>
@@ -51,6 +53,7 @@
       <output class="counter" aria-live="polite" aria-atomic="true"><strong id="number">1</strong><span> / 2</span></output>
       <a class="turn next" href="#supplies" aria-label="다음 장, 필요한 물품 위치" aria-controls="pages"><i class="arrow" aria-hidden="true"></i></a>
     </nav>
+    <a class="beforevisit" href="visit.html"><b>주차 2시간 30분 무료</b><span>빵 나오는 시간과 좌석 안내 ↗</span></a>
   </main>
   <script>
     const pages = document.querySelector('.pages');
