@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#fef8ec">
-  <meta name="description" content="어롱사이드 카페 이용안내 리플렛. 좌우로 넘겨 로봇 서빙·테이블 이용과 물품 위치를 확인하세요.">
+  <meta name="description" content="어롱사이드 카페 이용안내 리플렛. 좌우로 넘겨 로봇 서빙·테이블 이용, 물품 위치, 주차 안내를 확인하세요.">
   <title>카페 이용안내 · 어롱사이드</title>
   <style>
     :root { color-scheme: only light; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; color: #402300; background: #f2ede4; }
@@ -47,10 +47,14 @@
         <img src="supplies-srgb.png" width="922" height="1300" alt="리플렛 뒷면. 필요한 물품은 어디에 있나요?" draggable="false">
         <figcaption class="sr">따뜻한 물 · 티슈 · 물티슈 · 전자레인지는? 중앙 출입구 서비스 데스크 양쪽. 포크 · 나이프 · 접시 · 트레이는? 베이커리 진열대 양쪽. 빵은 매일 오전 8시부터 갓 구운 빵이 종류별로 순차적으로 나옵니다. 100년을 함께하는, 어롱사이드. Together for 100 Years. Alongside.</figcaption>
       </figure>
+      <figure class="page" id="parking">
+        <img src="parking-guide.webp" width="1241" height="1749" alt="리플렛 3쪽. 어롱사이드 주차 안내" loading="lazy" draggable="false">
+        <figcaption class="sr">어롱사이드 이용 고객은 2시간 30분 무료 주차. 입점 매장별 무료 주차 시간은 합산할 수 있습니다. 출차 전 이용한 각 매장에서 주차를 등록해 주세요. 어롱사이드에서는 카운터 태블릿에서 고객이 직접 등록합니다. 사전 주차 미등록으로 결제한 주차비는 환불되지 않습니다. 출차하면 무료 주차 혜택이 종료되며, 재입차 시 다시 적용되지 않습니다.</figcaption>
+      </figure>
     </div>
     <nav class="controls" aria-label="리플렛 페이지 이동">
       <a class="turn previous" href="#serving" aria-label="이전 장, 로봇 서빙과 테이블 이용" aria-controls="pages"><i class="arrow" aria-hidden="true"></i></a>
-      <output class="counter" aria-live="polite" aria-atomic="true"><strong id="number">1</strong><span> / 2</span></output>
+      <output class="counter" aria-live="polite" aria-atomic="true"><strong id="number">1</strong><span> / 3</span></output>
       <a class="turn next" href="#supplies" aria-label="다음 장, 필요한 물품 위치" aria-controls="pages"><i class="arrow" aria-hidden="true"></i></a>
     </nav>
     <a class="beforevisit" href="visit.html"><b>주차 2시간 30분 무료</b><span>빵 나오는 시간과 좌석 안내 ↗</span></a>
@@ -61,6 +65,7 @@
     const previous = document.querySelector('.previous');
     const next = document.querySelector('.next');
     const number = document.querySelector('#number');
+    const names = ['로봇 서빙과 테이블 이용', '필요한 물품 위치', '주차 안내'];
     let active = -1;
     function sync() {
       const index = Math.max(0, Math.min(sheets.length - 1, Math.round(pages.scrollLeft / pages.clientWidth)));
@@ -69,24 +74,31 @@
       number.textContent = String(index + 1);
       previous.setAttribute('aria-disabled', String(index === 0));
       next.setAttribute('aria-disabled', String(index === sheets.length - 1));
+      for (const [step, control, label] of [[-1, previous, '이전'], [1, next, '다음']]) {
+        const target = index + step;
+        const available = target >= 0 && target < sheets.length;
+        control.href = '#' + sheets[available ? target : index].id;
+        control.setAttribute('aria-label', available ? label + ' 장, ' + names[target] : label + ' 장 없음');
+      }
       sheets.forEach((sheet, i) => sheet.toggleAttribute('inert', i !== index));
     }
     function turn(index, animate = true) {
+      index = Math.min(sheets.length - 1, Math.max(0, index));
       const behavior = animate && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant';
       pages.scrollTo({ left: pages.clientWidth * index, behavior });
     }
-    for (const [index, control] of [[0, previous], [1, next]]) {
-      control.addEventListener('click', event => { event.preventDefault(); turn(index); });
+    for (const [step, control] of [[-1, previous], [1, next]]) {
+      control.addEventListener('click', event => { event.preventDefault(); turn(active + step); });
     }
     document.addEventListener('keydown', event => {
       if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
-        turn(event.key === 'ArrowLeft' ? 0 : 1);
+        turn(active + (event.key === 'ArrowLeft' ? -1 : 1));
       }
     });
     pages.addEventListener('scroll', sync, { passive: true });
-    function openLinkedPage() { turn(location.hash === '#supplies' ? 1 : 0, false); sync(); }
+    function openLinkedPage() { turn(sheets.findIndex(sheet => '#' + sheet.id === location.hash), false); sync(); }
     window.addEventListener('hashchange', openLinkedPage);
     openLinkedPage();
   </script>
